@@ -1,0 +1,79 @@
+/* VOICE occasion, elegant and hushed: a theatre's model box shown to backers
+   IDEA the designer's white-card model, lit in a dark room
+   PICTURE the live 3D set itself, filling the screen
+   COLOUR emerald-black ground, ivory ink, brass accent, claret for selection
+   TYPE Limelight for the title (1930s Deco lettering) + Josefin Sans
+   LAYOUT laptop: model left, notes rail right; phone: title, model, notes */
+:root{color-scheme:dark;--bg:#0f1513;--panel:#16201c;--line:#2a3833;--ink:#EDE3CF;--mute:#b5ab97;--brass:#B08D57;--claret:#6B1E2A}
+*{box-sizing:border-box;min-width:0}
+html,body,#root{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Josefin Sans',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px max(2vw,16px);border-bottom:1px solid var(--line)}
+.name h1{font:400 clamp(28px,3.4vw,40px)/1.05 'Limelight',Georgia,serif;margin:0;color:var(--brass);letter-spacing:-.01em}
+.name p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.seg{display:inline-flex;border:1px solid var(--brass);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:0 14px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--brass);color:#14110c;font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:var(--brass)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.stage{position:relative;min-height:0;background:#0b0c0c}
+.stage canvas{display:block;touch-action:none}
+.presets{position:absolute;z-index:30;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.presets button{pointer-events:auto;background:rgba(15,21,19,.82);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:40px;cursor:pointer;font-size:14px}
+.presets button:hover{border-color:var(--brass)}
+.presets button.on{border-color:var(--brass);color:var(--brass)}
+.hint{position:absolute;z-index:30;left:12px;right:12px;bottom:10px;margin:0;font-size:13px;color:var(--mute);pointer-events:none}
+.side{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;background:var(--bg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font:400 22px/1.15 'Limelight',Georgia,serif;margin:0 0 8px;color:var(--ink)}
+.card h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.card p{margin:0;color:var(--mute)}
+.sw{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.sw li{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;align-items:center;gap:10px}
+.pick{position:relative;width:44px;height:44px;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:block;width:100%;height:100%;border-radius:8px;border:1px solid rgba(255,255,255,.18)}
+.pick:hover span{border-color:var(--brass)}
+.pick:has(input:focus-visible) span{outline:2px solid var(--brass);outline-offset:2px}
+.hex{width:104px;min-height:40px;background:#0f1513;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:16px;text-transform:uppercase}
+.hex:focus{border-color:var(--brass);outline:none}
+.hex.bad{border-color:#d9534f}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.phead h3{margin:0}
+.sub{font-size:13px;margin:0 0 12px!important}
+.reset{background:none;border:1px solid var(--brass);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px;color:var(--brass)}
+.reset:disabled{opacity:.4;cursor:default}
+.note{font-size:13px;color:var(--mute);margin:0}
+.tag{background:rgba(15,21,19,.86);border:1px solid rgba(176,141,87,.6);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;cursor:pointer;user-select:none}
+.tag.on{background:var(--brass);color:#14110c;border-color:var(--brass)}
+@media(max-width:760px){
+  html,body,#root{height:auto}
+  .app{height:auto;display:block}
+  .main{display:block}
+  .stage{height:68vh;min-height:380px}
+  .side{border-left:0;border-top:1px solid var(--line)}
+  .hint{display:none}
+}
+.overlay{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.overlay .tag{pointer-events:auto}
+.schemes{display:grid;gap:6px;margin:8px 0 10px}
+.schemes button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;background:#0f1513;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px;text-align:left}
+.schemes button:hover{border-color:var(--brass)}
+.schemes button.on{border-color:var(--brass);color:var(--brass)}
+.chips{display:inline-flex;border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.15);flex:none}
+.chips i{display:block;width:12px;height:22px}
+.chk.arr{color:var(--brass)}
+.move{border-color:var(--brass)}
+.rot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.rot button{min-height:44px;background:#0f1513;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px}
+.rot button:hover{border-color:var(--brass)}
+.pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.pos div{background:#0f1513;border-radius:8px;padding:6px 8px}
+.pos dt{font-size:13px;color:var(--mute)}
+.pos dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reset.wide{width:100%;min-height:40px}
