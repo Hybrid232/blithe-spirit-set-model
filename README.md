@@ -23,6 +23,8 @@ npm install
 npm run dev
 ```
 
+Then open the `/app.html` page that Vite prints. `app.html` is the source entry. The `index.html` in the repo root is a prebuilt copy of the site, so GitHub Pages works whether it serves the `main` branch, the `gh-pages` branch or the Actions build. After changing the source, run `npm run publish-root` to refresh it.
+
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`. In the repo's settings, under **Settings → Pages**, the source must be set to **GitHub Actions**.
+Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`. **Settings → Pages** can be set to **GitHub Actions** (recommended), or to **Deploy from a branch** using either `main` or `gh-pages` at `/ (root)`.

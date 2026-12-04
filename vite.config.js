@@ -5,5 +5,5 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 export default defineConfig({
   base: './',
   plugins: [react(), viteSingleFile()],
-  build: { chunkSizeWarningLimit: 5000 },
+  build: { chunkSizeWarningLimit: 5000, rollupOptions: { input: 'app.html' } },
 })
